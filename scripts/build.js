@@ -258,6 +258,54 @@ ${dock(p)}`;
 }
 
 // Схема-переріз модульного укриття замість фото
+// Банери на головній: сімейний модуль і модуль для бізнесу — одразу на свої сторінки
+const BANNERS = {
+  uk: [
+    { tag: 'Для сімʼї', h: 'Сімейний модуль', facts: ['15 сидячих місць', 'до 30 осіб', 'виробництво 10–12 днів', 'доставка безкоштовно'], price: '950 000 грн', href: '/ukryttia-dlia-simi/', link: 'Детальніше', tone: 'dark', badge: '', img: 'family' },
+    { tag: 'Для бізнесу', h: 'Модуль до 20 осіб', facts: ['до 20 осіб', 'сертифікат 2026', 'протокол випробувань', 'для магазину чи офісу'], price: '1 700 000 грн', href: '/ukryttia-dlia-biznesu-do-4-grudnia/', link: 'Детальніше', tone: 'signal', badge: 'з документами', img: 'business' },
+  ],
+  ru: [
+    { tag: 'Для семьи', h: 'Семейный модуль', facts: ['15 сидячих мест', 'до 30 человек', 'производство 10–12 дней', 'доставка бесплатно'], price: '950 000 грн', href: '/ru/ukrytie-dlya-semi/', link: 'Подробнее', tone: 'dark', badge: '', img: 'family' },
+    { tag: 'Для бизнеса', h: 'Модуль до 20 человек', facts: ['до 20 человек', 'сертификат 2026', 'протокол испытаний', 'для магазина или офиса'], price: '1 700 000 грн', href: '/ru/ukrytie-dlya-biznesa-do-4-dekabrya/', link: 'Подробнее', tone: 'signal', badge: 'с документами', img: 'business' },
+  ],
+};
+// Ізометричний прямокутний модуль (без арки) для банерів
+const BOX_ART = `<svg class="bn__art" viewBox="0 0 320 220" aria-hidden="true">
+  <defs><pattern id="bn-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.4" fill="rgba(0,0,0,.18)"/><circle cx="12" cy="12" r="1" fill="rgba(0,0,0,.14)"/></pattern></defs>
+  <ellipse cx="165" cy="196" rx="140" ry="14" fill="rgba(0,0,0,.22)"/>
+  <polygon points="40,84 210,84 280,48 110,48" fill="#b9bcc1"/>
+  <polygon points="210,84 280,48 280,150 210,186" fill="#7e8288"/>
+  <polygon points="40,84 210,84 210,186 40,186" fill="#9a9ea4"/>
+  <polygon points="40,84 210,84 280,48 110,48" fill="url(#bn-dots)"/>
+  <polygon points="210,84 280,48 280,150 210,186" fill="url(#bn-dots)"/>
+  <polygon points="40,84 210,84 210,186 40,186" fill="url(#bn-dots)"/>
+  <rect x="98" y="112" width="44" height="74" fill="#23272d"/>
+  <rect x="104" y="118" width="32" height="68" fill="#2f343b"/>
+  <circle cx="130" cy="152" r="2.4" fill="#ffb000"/>
+  <path d="M40 84 H210 L280 48" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+</svg>`;
+// Фото для банера: public/img/banner/<family|business>.(webp|jpg|png); немає — малюнок модуля
+function bannerArt(b) {
+  const f = ['webp', 'jpg', 'png'].map((e) => `${b.img}.${e}`).find((n) => fs.existsSync(path.join(PUB, 'img', 'banner', n)));
+  return f ? `<img class="bn__photo" src="/img/banner/${f}" alt="${b.h}" loading="lazy" decoding="async">` : BOX_ART;
+}
+function bannersBlock(p) {
+  return `<section class="section bn-section" id="modules">
+  <div class="container bn">
+${BANNERS[p.lang].map((b) => `    <a class="bn__card bn__card--${b.tone}" href="${b.href}">
+      <div class="bn__body">
+        <p class="bn__tag">${b.tag}${b.badge ? ` <span class="bn__badge">${b.badge}</span>` : ''}</p>
+        <h2 class="bn__h">${b.h}</h2>
+        <ul class="bn__facts">${b.facts.map((f) => `<li>${f}</li>`).join('')}</ul>
+        <p class="bn__price">${b.price}</p>
+        <span class="bn__link">${b.link} <span aria-hidden="true">→</span></span>
+      </div>
+      ${bannerArt(b)}
+    </a>`).join('\n')}
+  </div>
+</section>`;
+}
+
 const HERO_ART = {
   uk: { aria: 'Схема: наземне модульне залізобетонне укриття в розрізі', head: 'Наземне укриття', ground: 'ґрунт', concrete: 'залізобетон 200 мм', size: '15 сидячих місць · до 30 осіб' },
   ru: { aria: 'Схема: наземное модульное железобетонное укрытие в разрезе', head: 'Наземное укрытие', ground: 'грунт', concrete: 'железобетон 200 мм', size: '15 сидячих мест · до 30 человек' },
@@ -471,6 +519,7 @@ ${callback(p.lang)}    </div>
     </div>
   </div>
 </section>
+${p.banners ? bannersBlock(p) : ''}
 ${p.product ? productBlock(p) : ''}
 ${p.product ? photosBlock(p) : ''}
 ${SHOW_MODELS ? modelsBlock(p) : ''}
