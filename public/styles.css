@@ -893,5 +893,8 @@ input[type="range"]:focus-visible { outline: 3px solid var(--signal); outline-of
   .bn__art { position: static; transform: none; display: block; width: 70%; margin: 0 auto 8px; order: -1; }
   .bn__card { flex-direction: column; align-items: stretch; }
 }
-.bn__photo { position: absolute; right: 0; top: 0; width: 44%; height: 100%; object-fit: cover; border-left: 2px solid var(--text); }
-@media (max-width: 520px) { .bn__photo { position: static; width: calc(100% + 48px); height: 200px; margin: -24px -24px 16px; border-left: 0; border-bottom: 2px solid var(--text); order: -1; } }
+.bn__card:has(.bn__photo) { flex-direction: column; align-items: stretch; padding-top: 0; }
+.bn__card:has(.bn__photo) .bn__body { max-width: none; }
+.bn__photo { order: -1; width: calc(100% + 64px); max-width: none; height: 280px; margin: 0 -32px 24px; object-fit: cover; object-position: 50% 62%; border-bottom: 2px solid var(--text); }
+@media (max-width: 520px) { .bn__photo { width: calc(100% + 48px); height: 210px; margin: 0 -24px 16px; } }
+.photos__item:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }

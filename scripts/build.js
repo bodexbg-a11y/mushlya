@@ -261,12 +261,12 @@ ${dock(p)}`;
 // Банери на головній: сімейний модуль і модуль для бізнесу — одразу на свої сторінки
 const BANNERS = {
   uk: [
-    { tag: 'Для сімʼї', h: 'Сімейний модуль', facts: ['15 сидячих місць', 'рекомендовано до 20, максимум до 30 осіб', 'виробництво 10–12 днів', 'доставка безкоштовно'], price: '950 000 грн', href: '/ukryttia-dlia-simi/', link: 'Детальніше', tone: 'dark', badge: '', img: 'family' },
-    { tag: 'Для бізнесу', h: 'Модуль до 20 осіб', facts: ['15 сидячих місць', 'рекомендовано до 20, максимум до 30 осіб', 'сертифікат 2026', 'протокол випробувань'], price: '1 700 000 грн', href: '/ukryttia-dlia-biznesu-do-4-grudnia/', link: 'Детальніше', tone: 'signal', badge: 'з документами', img: 'business' },
+    { tag: 'Для сімʼї', h: 'Сімейний модуль', facts: ['15 сидячих місць', 'рекомендовано до 20, максимум до 30 осіб', 'виробництво 10–12 днів', 'доставка безкоштовно'], price: '950 000 грн', href: '/ukryttia-dlia-simi/', link: 'Детальніше', tone: 'dark', badge: '', img: 'module' },
+    { tag: 'Для бізнесу', h: 'Модуль до 20 осіб', facts: ['15 сидячих місць', 'рекомендовано до 20, максимум до 30 осіб', 'сертифікат 2026', 'протокол випробувань'], price: '1 700 000 грн', href: '/ukryttia-dlia-biznesu-do-4-grudnia/', link: 'Детальніше', tone: 'signal', badge: 'з документами', img: 'module' },
   ],
   ru: [
-    { tag: 'Для семьи', h: 'Семейный модуль', facts: ['15 сидячих мест', 'рекомендовано до 20, максимум до 30 человек', 'производство 10–12 дней', 'доставка бесплатно'], price: '950 000 грн', href: '/ru/ukrytie-dlya-semi/', link: 'Подробнее', tone: 'dark', badge: '', img: 'family' },
-    { tag: 'Для бизнеса', h: 'Модуль до 20 человек', facts: ['15 сидячих мест', 'рекомендовано до 20, максимум до 30 человек', 'сертификат 2026', 'протокол испытаний'], price: '1 700 000 грн', href: '/ru/ukrytie-dlya-biznesa-do-4-dekabrya/', link: 'Подробнее', tone: 'signal', badge: 'с документами', img: 'business' },
+    { tag: 'Для семьи', h: 'Семейный модуль', facts: ['15 сидячих мест', 'рекомендовано до 20, максимум до 30 человек', 'производство 10–12 дней', 'доставка бесплатно'], price: '950 000 грн', href: '/ru/ukrytie-dlya-semi/', link: 'Подробнее', tone: 'dark', badge: '', img: 'module' },
+    { tag: 'Для бизнеса', h: 'Модуль до 20 человек', facts: ['15 сидячих мест', 'рекомендовано до 20, максимум до 30 человек', 'сертификат 2026', 'протокол испытаний'], price: '1 700 000 грн', href: '/ru/ukrytie-dlya-biznesa-do-4-dekabrya/', link: 'Подробнее', tone: 'signal', badge: 'с документами', img: 'module' },
   ],
 };
 // Ізометричний прямокутний модуль (без арки) для банерів
@@ -284,7 +284,7 @@ const BOX_ART = `<svg class="bn__art" viewBox="0 0 320 220" aria-hidden="true">
   <circle cx="130" cy="152" r="2.4" fill="#ffb000"/>
   <path d="M40 84 H210 L280 48" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
 </svg>`;
-// Фото для банера: public/img/banner/<family|business>.(webp|jpg|png); немає — малюнок модуля
+// Фото для банера: public/img/banner/<img>.(webp|jpg|png); немає — малюнок модуля
 function bannerArt(b) {
   const f = ['webp', 'jpg', 'png'].map((e) => `${b.img}.${e}`).find((n) => fs.existsSync(path.join(PUB, 'img', 'banner', n)));
   return f ? `<img class="bn__photo" src="/img/banner/${f}" alt="${b.h}" loading="lazy" decoding="async">` : BOX_ART;
@@ -399,14 +399,14 @@ function modelPlan(m) {
 // Блок «Модельний ряд» тимчасово прихований. Щоб повернути — true (і пункт меню в pages.js)
 const SHOW_MODELS = false;
 
-// Фото модуля: усі .webp/.jpg з public/img/<family|cert>/ (у порядку імен). Немає файлів — блоку немає.
+// Фото модуля (модулі однакові): усі .webp/.jpg з public/img/module/ (у порядку імен). Немає файлів — блоку немає.
 const PHOTO_TITLE = { uk: 'Фото модуля', ru: 'Фото модуля' };
 function photosBlock(p) {
-  const key = p.product === 'cert' ? 'cert' : 'family';
+  const key = 'module';
   const dir = path.join(PUB, 'img', key);
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)).sort() : [];
   if (!files.length) return '';
-  const T = pages.text[p.lang][key === 'cert' ? 'productCert' : 'product'];
+  const T = pages.text[p.lang][p.product === 'cert' ? 'productCert' : 'product'];
   return `<section class="section" id="photos">
   <div class="container">
     <h2 class="section__title">${PHOTO_TITLE[p.lang]}</h2>
