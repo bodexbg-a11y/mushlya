@@ -869,15 +869,16 @@ input[type="range"]:focus-visible { outline: 3px solid var(--signal); outline-of
 @media (max-width: 460px) { .photos { grid-template-columns: 1fr; } }
 
 /* Банери модулів на головній */
-.bn-section { padding-top: 48px; padding-bottom: 24px; }
+.bn-section { padding-top: 72px; padding-bottom: 40px; }
+@media (max-width: 560px) { .bn-section { padding-top: 48px; padding-bottom: 24px; } .bn { gap: 24px; } }
 .bn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .bn__card { position: relative; display: flex; align-items: flex-end; gap: 8px; min-height: 320px; padding: 32px; border: 2px solid var(--text); text-decoration: none; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
 .bn__card:hover { transform: translateY(-3px); box-shadow: 0 10px 0 -2px var(--text); }
 .bn__card--dark { background: radial-gradient(120% 120% at 90% 10%, #2b2f36 0%, var(--ink) 65%); color: var(--paper); }
 .bn__card--signal { background: var(--signal); color: var(--ink); }
 .bn__body { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; }
-.bn__tag { margin: 0 0 10px; font: 600 .78rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
-.bn__badge { display: inline-block; margin-left: 6px; padding: 3px 8px; border: 1px solid currentColor; border-radius: 100px; letter-spacing: .04em; }
+.bn__tag { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 24px; margin: 0 0 12px; font: 600 .78rem/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.bn__badge { display: inline-block; padding: 4px 8px; border: 1px solid currentColor; border-radius: 100px; letter-spacing: .04em; line-height: 1; }
 .bn__h { margin: 0 0 14px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.05; text-transform: uppercase; }
 .bn__facts { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 6px; font-size: .95rem; }
 .bn__facts li::before { content: '— '; opacity: .6; }
@@ -898,3 +899,6 @@ input[type="range"]:focus-visible { outline: 3px solid var(--signal); outline-of
 .bn__photo { order: -1; width: calc(100% + 64px); max-width: none; height: 280px; margin: 0 -32px 24px; object-fit: cover; object-position: 50% 62%; border-bottom: 2px solid var(--text); }
 @media (max-width: 520px) { .bn__photo { width: calc(100% + 48px); height: 210px; margin: 0 -24px 16px; } }
 .photos__item:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.hero-photo { padding: 0; overflow: hidden; position: relative; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero-photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; background: rgba(17,19,22,.82); color: var(--paper); font: 600 .8rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; }

@@ -310,6 +310,14 @@ const HERO_ART = {
   uk: { aria: 'Схема: наземне модульне залізобетонне укриття в розрізі', head: 'Наземне укриття', ground: 'ґрунт', concrete: 'залізобетон 200 мм', size: '15 сидячих місць · до 30 осіб' },
   ru: { aria: 'Схема: наземное модульное железобетонное укрытие в разрезе', head: 'Наземное укрытие', ground: 'грунт', concrete: 'железобетон 200 мм', size: '15 сидячих мест · до 30 человек' },
 };
+// Фото модуля в першому екрані головної
+function heroPhoto(lang) {
+  const t = HERO_ART[lang];
+  return `<figure class="hero-art hero-photo">
+        <img src="/img/module/1.webp" alt="${t.head} ShelterMe" width="1400" height="1050" fetchpriority="high" decoding="async">
+        <figcaption>${t.size}</figcaption>
+      </figure>`;
+}
 // plain — без розмірів і товщини стін (для модуля, де їх ще немає)
 function heroArt(lang, plain = false) {
   const t = HERO_ART[lang];
@@ -515,7 +523,7 @@ function landing(p) {
       </div>
 ${callback(p.lang)}    </div>
     <div class="hero__visual">
-      ${heroArt(p.lang, p.product === 'cert')}
+      ${p.banners ? heroPhoto(p.lang) : heroArt(p.lang, p.product === 'cert')}
     </div>
   </div>
 </section>
