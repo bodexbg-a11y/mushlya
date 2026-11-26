@@ -284,12 +284,12 @@ const BOX_ART = `<svg class="bn__art" viewBox="0 0 320 220" aria-hidden="true">
   <circle cx="130" cy="152" r="2.4" fill="#ffb000"/>
   <path d="M40 84 H210 L280 48" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
 </svg>`;
-// Фото для банера: public/img/banner/<img>.(webp|jpg|png); немає — малюнок модуля
+// Фото для банера: public/img/tiles/ (не «banner» — такі адреси ріжуть блокувальники реклами)<img>.(webp|jpg|png); немає — малюнок модуля
 function bannerArt(b) {
-  const has = (e) => fs.existsSync(path.join(PUB, 'img', 'banner', `${b.img}.${e}`));
+  const has = (e) => fs.existsSync(path.join(PUB, 'img', 'tiles', `${b.img}.${e}`));
   if (!has('jpg') && !has('webp')) return BOX_ART;
-  const img = `<img src="/img/banner/${b.img}.${has('jpg') ? 'jpg' : 'webp'}" alt="${b.h}" width="1448" height="1086">`;
-  return has('webp') && has('jpg') ? `<picture><source type="image/webp" srcset="/img/banner/${b.img}.webp">${img}</picture>` : img;
+  const img = `<img src="/img/tiles/${b.img}.${has('jpg') ? 'jpg' : 'webp'}" alt="${b.h}" width="1448" height="1086">`;
+  return has('webp') && has('jpg') ? `<picture><source type="image/webp" srcset="/img/tiles/${b.img}.webp">${img}</picture>` : img;
 }
 function bannersBlock(p) {
   return `<section class="section bn-section" id="modules">
