@@ -350,6 +350,24 @@ function modelPlan(m) {
 }
 // Блок «Модельний ряд» тимчасово прихований. Щоб повернути — true (і пункт меню в pages.js)
 const SHOW_MODELS = false;
+
+// Фото модуля: усі .webp/.jpg з public/img/<family|cert>/ (у порядку імен). Немає файлів — блоку немає.
+const PHOTO_TITLE = { uk: 'Фото модуля', ru: 'Фото модуля' };
+function photosBlock(p) {
+  const key = p.product === 'cert' ? 'cert' : 'family';
+  const dir = path.join(PUB, 'img', key);
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)).sort() : [];
+  if (!files.length) return '';
+  const T = pages.text[p.lang][key === 'cert' ? 'productCert' : 'product'];
+  return `<section class="section" id="photos">
+  <div class="container">
+    <h2 class="section__title">${PHOTO_TITLE[p.lang]}</h2>
+    <div class="photos">
+${files.map((f, i) => `      <a class="photos__item" href="/img/${key}/${f}" target="_blank" rel="noopener"><img src="/img/${key}/${f}" alt="${T.name} — фото ${i + 1}" loading="lazy" decoding="async"></a>`).join('\n')}
+    </div>
+  </div>
+</section>`;
+}
 function modelsBlock(p) {
   const M = pages.text[p.lang].models;
   return `<section class="section" id="models">
@@ -454,6 +472,7 @@ ${callback(p.lang)}    </div>
   </div>
 </section>
 ${p.product ? productBlock(p) : ''}
+${p.product ? photosBlock(p) : ''}
 ${SHOW_MODELS ? modelsBlock(p) : ''}
 <section class="section">
   <div class="container">
