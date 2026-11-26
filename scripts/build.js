@@ -287,7 +287,7 @@ const BOX_ART = `<svg class="bn__art" viewBox="0 0 320 220" aria-hidden="true">
 // Фото для банера: public/img/banner/<img>.(webp|jpg|png); немає — малюнок модуля
 function bannerArt(b) {
   const f = ['webp', 'jpg', 'png'].map((e) => `${b.img}.${e}`).find((n) => fs.existsSync(path.join(PUB, 'img', 'banner', n)));
-  return f ? `<img class="bn__photo" src="/img/banner/${f}" alt="${b.h}" loading="lazy" decoding="async">` : BOX_ART;
+  return f ? `<img class="bn__bg" src="/img/banner/${f}" alt="${b.h}" decoding="async">` : BOX_ART;
 }
 function bannersBlock(p) {
   return `<section class="section bn-section" id="modules">
@@ -347,9 +347,13 @@ ${plain ? '' : `          <text x="300" y="96" text-anchor="middle" class="ha-la
 }
 
 // Сімейний модуль: ціна й розміри одразу
-function productBlock(p) {
-  const T = pages.text[p.lang][p.product === 'cert' ? 'productCert' : 'product'];
-  return `<section class="section" id="product">
+// kind: 'family' | 'cert'; photo — велике фото модуля одразу під карткою (головна)
+const PRODUCT_PHOTO = { family: 'family/1.webp', cert: 'module/1.webp' };
+function productBlock(p, kind = p.product === 'cert' ? 'cert' : 'family', photo = false) {
+  const T = pages.text[p.lang][kind === 'cert' ? 'productCert' : 'product'];
+  const img = photo && fs.existsSync(path.join(PUB, 'img', PRODUCT_PHOTO[kind]))
+    ? `\n    <figure class="product__photo"><img src="/img/${PRODUCT_PHOTO[kind]}" alt="${T.name}" loading="lazy" decoding="async"></figure>` : '';
+  return `<section class="section" id="${kind === 'cert' && photo ? 'product-cert' : 'product'}">
   <div class="container">
     <div class="section__head">
       <h2 class="section__title">${T.title}</h2>
@@ -368,7 +372,7 @@ ${T.specs.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).joi
         <p class="product__note">${T.note}</p>
         <a href="#order" class="btn btn--primary btn--block btn--lg model__ask" data-model="${T.askMsg}" data-under="0">${T.ask} <span aria-hidden="true">→</span></a>
       </div>
-    </article>
+    </article>${img}
   </div>
 </section>`;
 }
@@ -529,8 +533,7 @@ ${callback(p.lang)}    </div>
   </div>
 </section>
 ${p.banners ? bannersBlock(p) : ''}
-${p.product ? productBlock(p) : ''}
-${p.product ? photosBlock(p) : ''}
+${p.banners ? productBlock(p, 'family', true) + '\n' + productBlock(p, 'cert', true) : p.product ? productBlock(p) + '\n' + photosBlock(p) : ''}
 ${SHOW_MODELS ? modelsBlock(p) : ''}
 <section class="section">
   <div class="container">

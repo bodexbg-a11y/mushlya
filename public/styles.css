@@ -904,3 +904,34 @@ input[type="range"]:focus-visible { outline: 3px solid var(--signal); outline-of
 .hero-photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; background: rgba(17,19,22,.82); color: var(--paper); font: 600 .8rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; }
 .photos:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 460px) { .photos:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; } }
+
+/* Банери: фото — фон усієї картки */
+.bn__card:has(.bn__bg) { min-height: 680px; padding: 32px; flex-direction: row; align-items: flex-end; color: #fff; }
+.bn__card:has(.bn__bg) .bn__body { max-width: none; }
+.bn__bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 40% 20%; z-index: 0; transition: transform .4s ease; }
+.bn__card:has(.bn__bg)::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(17,19,22,0) 38%, rgba(17,19,22,.7) 56%, rgba(17,19,22,.94) 100%); }
+.bn__card:has(.bn__bg):hover .bn__bg { transform: scale(1.03); }
+.bn__card--signal:has(.bn__bg) { border-color: var(--signal); box-shadow: inset 0 0 0 4px var(--signal); }
+.bn__card:has(.bn__bg) .bn__price { color: var(--signal); }
+.bn__card--signal:has(.bn__bg) .bn__badge { background: var(--signal); color: var(--ink); border-color: var(--signal); }
+.bn__card:has(.bn__bg) .bn__tag { opacity: 1; }
+@media (max-width: 520px) { .bn__card:has(.bn__bg) { min-height: 640px; padding: 22px; } .bn__bg { object-position: 30% 15%; } }
+
+/* Велике фото під карткою модуля */
+.product__photo { margin: 0; border: 2px solid var(--text); border-top: 0; }
+.product__photo img { display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+#product + #product-cert { padding-top: 0; }
+/* Банери з фото: на всю ширину, один під одним, текст ліворуч */
+.bn:has(.bn__bg) { grid-template-columns: 1fr; gap: 24px; }
+.bn__card:has(.bn__bg) { min-height: 560px; align-items: center; padding: 48px 56px; }
+.bn__card:has(.bn__bg) .bn__body { max-width: 520px; }
+.bn__card:has(.bn__bg) .bn__bg { object-position: 50% 50%; }
+.bn__card:has(.bn__bg)::after { background: linear-gradient(90deg, rgba(17,19,22,.94) 0%, rgba(17,19,22,.82) 34%, rgba(17,19,22,.15) 62%, rgba(17,19,22,0) 100%); }
+@media (max-width: 760px) {
+  .bn__card:has(.bn__bg) { min-height: 600px; align-items: flex-end; padding: 24px; }
+  .bn__card:has(.bn__bg) .bn__bg { object-position: 32% 30%; }
+  .bn__card:has(.bn__bg)::after { background: linear-gradient(180deg, rgba(17,19,22,0) 30%, rgba(17,19,22,.75) 55%, rgba(17,19,22,.95) 100%); }
+}
+.bn__card:has(.bn__bg) { min-height: 640px; }
+.bn__card:has(.bn__bg) .bn__bg { object-position: 62% 62%; }
+@media (max-width: 760px) { .bn__card:has(.bn__bg) { min-height: 600px; } .bn__card:has(.bn__bg) .bn__bg { object-position: 58% 40%; } }
