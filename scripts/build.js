@@ -33,7 +33,7 @@ const UI = {
     office: 'Миколаївська обл.',
     delivery: 'Безкоштовна доставка по Україні',
     rights: 'Модульні бетонні укриття та бомбосховища.',
-    notice: 'Зараз виготовляємо лише наземні укриття від 6 до 15 осіб.',
+    notice: 'Зараз виготовляємо лише наземні укриття на 15 сидячих місць (до 30 осіб).',
   },
   ru: {
     tagline: 'модульные укрытия',
@@ -52,7 +52,7 @@ const UI = {
     office: 'Николаевская обл.',
     delivery: 'Бесплатная доставка по Украине',
     rights: 'Модульные бетонные укрытия и бомбоубежища.',
-    notice: 'Сейчас изготавливаем только наземные укрытия от 6 до 15 человек.',
+    notice: 'Сейчас изготавливаем только наземные укрытия на 15 сидячих мест (до 30 человек).',
   },
 };
 const EMAIL = 'sheltermeua@gmail.com';
@@ -259,8 +259,8 @@ ${dock(p)}`;
 
 // Схема-переріз модульного укриття замість фото
 const HERO_ART = {
-  uk: { aria: 'Схема: наземне модульне залізобетонне укриття в розрізі', head: 'Наземне укриття', ground: 'ґрунт', concrete: 'залізобетон 200 мм', size: 'від 6 до 15 осіб' },
-  ru: { aria: 'Схема: наземное модульное железобетонное укрытие в разрезе', head: 'Наземное укрытие', ground: 'грунт', concrete: 'железобетон 200 мм', size: 'от 6 до 15 человек' },
+  uk: { aria: 'Схема: наземне модульне залізобетонне укриття в розрізі', head: 'Наземне укриття', ground: 'ґрунт', concrete: 'залізобетон 200 мм', size: '15 сидячих місць · до 30 осіб' },
+  ru: { aria: 'Схема: наземное модульное железобетонное укрытие в разрезе', head: 'Наземное укрытие', ground: 'грунт', concrete: 'железобетон 200 мм', size: '15 сидячих мест · до 30 человек' },
 };
 function heroArt(lang) {
   const t = HERO_ART[lang];
@@ -504,7 +504,7 @@ ${orderForm(p)}
 </main>`;
 }
 
-const CB = {"uk": ["Не хочете розбиратися? Залиште номер — передзвонимо й усе розрахуємо", "Передзвоніть мені", "Телефон"], "ru": ["Не хотите разбираться? Оставьте номер — перезвоним и всё рассчитаем", "Перезвоните мне", "Телефон"]};
+const CB = {"uk": ["Не хочете розбиратися? Залиште номер — передзвонимо й усе розповімо", "Передзвоніть мені", "Телефон"], "ru": ["Не хотите разбираться? Оставьте номер — перезвоним и всё расскажем", "Перезвоните мне", "Телефон"]};
 function callback(lang) {
   const [label, btn, aria] = CB[lang];
   return `      <form class="callback" novalidate>
@@ -615,7 +615,7 @@ ${F.placements.map((o) => `            <label><input type="radio" name="placemen
         </fieldset>
       </div>
       <div class="form__row">
-        <label class="field"><span>${F.people}</span><input type="number" name="capacity" id="formCapacity" min="6" max="15" placeholder="${F.peoplePh}"></label>
+        <label class="field"><span>${F.people}</span><input type="number" name="capacity" id="formCapacity" min="1" max="30" placeholder="${F.peoplePh}"></label>
         <label class="field"><span>${F.region}</span><input type="text" name="region" placeholder="${F.regionPh}"></label>
       </div>
       <label class="field"><span>${F.comment}</span><textarea name="message" id="formMessage" rows="3" placeholder="${F.commentPh}"></textarea></label>
