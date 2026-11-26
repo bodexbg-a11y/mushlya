@@ -286,21 +286,23 @@ const BOX_ART = `<svg class="bn__art" viewBox="0 0 320 220" aria-hidden="true">
 </svg>`;
 // Фото для банера: public/img/banner/<img>.(webp|jpg|png); немає — малюнок модуля
 function bannerArt(b) {
-  const f = ['webp', 'jpg', 'png'].map((e) => `${b.img}.${e}`).find((n) => fs.existsSync(path.join(PUB, 'img', 'banner', n)));
-  return f ? `<img class="bn__bg" src="/img/banner/${f}" alt="${b.h}" decoding="async">` : BOX_ART;
+  const has = (e) => fs.existsSync(path.join(PUB, 'img', 'banner', `${b.img}.${e}`));
+  if (!has('jpg') && !has('webp')) return BOX_ART;
+  const img = `<img src="/img/banner/${b.img}.${has('jpg') ? 'jpg' : 'webp'}" alt="${b.h}" width="1448" height="1086">`;
+  return has('webp') && has('jpg') ? `<picture><source type="image/webp" srcset="/img/banner/${b.img}.webp">${img}</picture>` : img;
 }
 function bannersBlock(p) {
   return `<section class="section bn-section" id="modules">
   <div class="container bn">
 ${BANNERS[p.lang].map((b) => `    <a class="bn__card bn__card--${b.tone}" href="${b.href}">
-      <div class="bn__body">
-        <p class="bn__tag">${b.tag}${b.badge ? ` <span class="bn__badge">${b.badge}</span>` : ''}</p>
-        <h2 class="bn__h">${b.h}</h2>
+      <span class="bn__media">${bannerArt(b)}</span>
+      <span class="bn__body">
+        <span class="bn__tag">${b.tag}${b.badge ? ` <span class="bn__badge">${b.badge}</span>` : ''}</span>
+        <span class="bn__h">${b.h}</span>
         <ul class="bn__facts">${b.facts.map((f) => `<li>${f}</li>`).join('')}</ul>
-        <p class="bn__price">${b.price}</p>
+        <span class="bn__price">${b.price}</span>
         <span class="bn__link">${b.link} <span aria-hidden="true">→</span></span>
-      </div>
-      ${bannerArt(b)}
+      </span>
     </a>`).join('\n')}
   </div>
 </section>`;
