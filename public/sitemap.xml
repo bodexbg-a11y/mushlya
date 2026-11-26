@@ -73,6 +73,14 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.shelterme.com.ua/ru/podzemnoe-ukrytie/"/>
   </url>
   <url>
+    <loc>https://www.shelterme.com.ua/sertyfikovane-ukryttia/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.shelterme.com.ua/sertyfikovane-ukryttia/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.shelterme.com.ua/ru/sertificirovannoe-ukrytie/"/>
+  </url>
+  <url>
     <loc>https://www.shelterme.com.ua/ru/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -143,5 +151,13 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.shelterme.com.ua/ru/podzemnoe-ukrytie/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.shelterme.com.ua/pidzemne-ukryttia/"/>
+  </url>
+  <url>
+    <loc>https://www.shelterme.com.ua/ru/sertificirovannoe-ukrytie/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.shelterme.com.ua/ru/sertificirovannoe-ukrytie/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.shelterme.com.ua/sertyfikovane-ukryttia/"/>
   </url>
 </urlset>

@@ -262,7 +262,8 @@ const HERO_ART = {
   uk: { aria: 'Схема: наземне модульне залізобетонне укриття в розрізі', head: 'Наземне укриття', ground: 'ґрунт', concrete: 'залізобетон 200 мм', size: '15 сидячих місць · до 30 осіб' },
   ru: { aria: 'Схема: наземное модульное железобетонное укрытие в разрезе', head: 'Наземное укрытие', ground: 'грунт', concrete: 'железобетон 200 мм', size: '15 сидячих мест · до 30 человек' },
 };
-function heroArt(lang) {
+// plain — без розмірів і товщини стін (для модуля, де їх ще немає)
+function heroArt(lang, plain = false) {
   const t = HERO_ART[lang];
   return `<figure class="hero-art">
         <svg viewBox="0 0 600 520" role="img" aria-label="${t.aria}">
@@ -279,19 +280,19 @@ function heroArt(lang) {
           <rect x="140" y="200" width="320" height="200" class="ha-in"/>
           <g class="ha-seats"><rect x="165" y="368" width="110" height="14"/><rect x="325" y="368" width="110" height="14"/></g>
           <g class="ha-dim">
-            <path d="M300 104 V170"/>
-            <path d="M70 478 H530 M70 470 V486 M530 470 V486"/>
+${plain ? '' : `            <path d="M300 104 V170"/>
+`}${plain ? '' : `            <path d="M70 478 H530 M70 470 V486 M530 470 V486"/>
             <text x="300" y="505" text-anchor="middle">${t.size}</text>
-          </g>
-          <text x="300" y="96" text-anchor="middle" class="ha-label">${t.concrete}</text>
-          <text x="40" y="446" class="ha-label">${t.ground}</text>
+`}          </g>
+${plain ? '' : `          <text x="300" y="96" text-anchor="middle" class="ha-label">${t.concrete}</text>
+`}          <text x="40" y="446" class="ha-label">${t.ground}</text>
         </svg>
       </figure>`;
 }
 
 // Сімейний модуль: ціна й розміри одразу
 function productBlock(p) {
-  const T = pages.text[p.lang].product;
+  const T = pages.text[p.lang][p.product === 'cert' ? 'productCert' : 'product'];
   return `<section class="section" id="product">
   <div class="container">
     <div class="section__head">
@@ -448,7 +449,7 @@ function landing(p) {
       </div>
 ${callback(p.lang)}    </div>
     <div class="hero__visual">
-      ${heroArt(p.lang)}
+      ${heroArt(p.lang, p.product === 'cert')}
     </div>
   </div>
 </section>
@@ -465,7 +466,7 @@ ${p.benefits.map(([h, t], i) => `      <article class="benefit"><span class="ben
   </div>
 </section>
 ${p.forWhom ? forWhomBlock(p.forWhom) : ''}
-${pros(p)}
+${p.product === 'cert' ? '' : pros(p)}
 <section class="section section--dark">
   <div class="container seo__grid">
     <div class="section__head">
