@@ -261,11 +261,11 @@ ${dock(p)}`;
 // Банери на головній: сімейний модуль і модуль для бізнесу — одразу на свої сторінки
 const BANNERS = {
   uk: [
-    { tag: 'Для сімʼї', h: 'Сімейний модуль', facts: ['15 сидячих місць', 'рекомендовано до 20, максимум до 30 осіб', 'виробництво 10–12 днів', 'доставка безкоштовно'], price: '950 000 грн', href: '/ukryttia-dlia-simi/', link: 'Детальніше', tone: 'dark', badge: '', img: 'module' },
+    { tag: 'Для сімʼї', h: 'Сімейний модуль', facts: ['15 сидячих місць', 'рекомендовано до 20, максимум до 30 осіб', 'виробництво 10–12 днів', 'доставка безкоштовно'], price: '950 000 грн', href: '/ukryttia-dlia-simi/', link: 'Детальніше', tone: 'dark', badge: '', img: 'family' },
     { tag: 'Для бізнесу', h: 'Модуль до 20 осіб', facts: ['15 сидячих місць', 'рекомендовано до 20, максимум до 30 осіб', 'сертифікат 2026', 'протокол випробувань'], price: '1 700 000 грн', href: '/ukryttia-dlia-biznesu-do-4-grudnia/', link: 'Детальніше', tone: 'signal', badge: 'з документами', img: 'module' },
   ],
   ru: [
-    { tag: 'Для семьи', h: 'Семейный модуль', facts: ['15 сидячих мест', 'рекомендовано до 20, максимум до 30 человек', 'производство 10–12 дней', 'доставка бесплатно'], price: '950 000 грн', href: '/ru/ukrytie-dlya-semi/', link: 'Подробнее', tone: 'dark', badge: '', img: 'module' },
+    { tag: 'Для семьи', h: 'Семейный модуль', facts: ['15 сидячих мест', 'рекомендовано до 20, максимум до 30 человек', 'производство 10–12 дней', 'доставка бесплатно'], price: '950 000 грн', href: '/ru/ukrytie-dlya-semi/', link: 'Подробнее', tone: 'dark', badge: '', img: 'family' },
     { tag: 'Для бизнеса', h: 'Модуль до 20 человек', facts: ['15 сидячих мест', 'рекомендовано до 20, максимум до 30 человек', 'сертификат 2026', 'протокол испытаний'], price: '1 700 000 грн', href: '/ru/ukrytie-dlya-biznesa-do-4-dekabrya/', link: 'Подробнее', tone: 'signal', badge: 'с документами', img: 'module' },
   ],
 };
@@ -407,19 +407,20 @@ function modelPlan(m) {
 // Блок «Модельний ряд» тимчасово прихований. Щоб повернути — true (і пункт меню в pages.js)
 const SHOW_MODELS = false;
 
-// Фото модуля (модулі однакові): усі .webp/.jpg з public/img/module/ (у порядку імен). Немає файлів — блоку немає.
+// Фото модуля: сторінки сімʼї — public/img/family/ + public/img/module/, інші — лише module/ (у порядку імен). Немає файлів — блоку немає.
 const PHOTO_TITLE = { uk: 'Фото модуля', ru: 'Фото модуля' };
 function photosBlock(p) {
-  const key = 'module';
-  const dir = path.join(PUB, 'img', key);
-  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)).sort() : [];
+  const files = (p.product === 'cert' ? ['module'] : ['family', 'module']).flatMap((key) => {
+    const dir = path.join(PUB, 'img', key);
+    return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)).sort().map((f) => `${key}/${f}`) : [];
+  });
   if (!files.length) return '';
   const T = pages.text[p.lang][p.product === 'cert' ? 'productCert' : 'product'];
   return `<section class="section" id="photos">
   <div class="container">
     <h2 class="section__title">${PHOTO_TITLE[p.lang]}</h2>
     <div class="photos">
-${files.map((f, i) => `      <a class="photos__item" href="/img/${key}/${f}" target="_blank" rel="noopener"><img src="/img/${key}/${f}" alt="${T.name} — фото ${i + 1}" loading="lazy" decoding="async"></a>`).join('\n')}
+${files.map((f, i) => `      <a class="photos__item" href="/img/${f}" target="_blank" rel="noopener"><img src="/img/${f}" alt="${T.name} — фото ${i + 1}" loading="lazy" decoding="async"></a>`).join('\n')}
     </div>
   </div>
 </section>`;
